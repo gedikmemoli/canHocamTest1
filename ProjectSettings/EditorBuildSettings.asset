@@ -8,6 +8,21 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/Scenes/Hafta3_Gozcu.unity
+    guid: cb9f6a3000d802b4ca674b752083c64f
+  - enabled: 1
+    path: Assets/Scenes/Hafta4_Uygulama.unity
+    guid: 511700f45b68e334e9d3c4f5669dbe9c
+  - enabled: 1
+    path: Assets/Scenes/Hafta5_Waypoint.unity
+    guid: 9c5e6197c1203234c997d896dc72afc5
+  - enabled: 1
+    path: Assets/Scenes/Hafta6_NavMesh.unity
+    guid: e07dec404baa06d4ea174a41553d1410
+  - enabled: 1
+    path: Assets/Scenes/Hafta7_FSM.unity
+    guid: 4de5ec53f4d4ad04f9117acfc2fcab40
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

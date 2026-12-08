@@ -1256,6 +1256,10 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         m_Player_Previous = m_Player.FindAction("Previous", throwIfNotFound: true);
         m_Player_Next = m_Player.FindAction("Next", throwIfNotFound: true);
         m_Player_Sprint = m_Player.FindAction("Sprint", throwIfNotFound: true);
+        m_Player_ToggleDoor = m_Player.FindAction("ToggleDoor", throwIfNotFound: true);
+        m_Player_CycleMudCost = m_Player.FindAction("CycleMudCost", throwIfNotFound: true);
+        m_Player_ToggleLink = m_Player.FindAction("ToggleLink", throwIfNotFound: true);
+        m_Player_MakeNoise = m_Player.FindAction("MakeNoise", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_Navigate = m_UI.FindAction("Navigate", throwIfNotFound: true);
@@ -1358,6 +1362,10 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Previous;
     private readonly InputAction m_Player_Next;
     private readonly InputAction m_Player_Sprint;
+    private readonly InputAction m_Player_ToggleDoor;
+    private readonly InputAction m_Player_CycleMudCost;
+    private readonly InputAction m_Player_ToggleLink;
+    private readonly InputAction m_Player_MakeNoise;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -1405,6 +1413,22 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/Sprint".
         /// </summary>
         public InputAction @Sprint => m_Wrapper.m_Player_Sprint;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/ToggleDoor".
+        /// </summary>
+        public InputAction @ToggleDoor => m_Wrapper.m_Player_ToggleDoor;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/CycleMudCost".
+        /// </summary>
+        public InputAction @CycleMudCost => m_Wrapper.m_Player_CycleMudCost;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/ToggleLink".
+        /// </summary>
+        public InputAction @ToggleLink => m_Wrapper.m_Player_ToggleLink;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/MakeNoise".
+        /// </summary>
+        public InputAction @MakeNoise => m_Wrapper.m_Player_MakeNoise;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -1458,6 +1482,18 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @Sprint.started += instance.OnSprint;
             @Sprint.performed += instance.OnSprint;
             @Sprint.canceled += instance.OnSprint;
+            @ToggleDoor.started += instance.OnToggleDoor;
+            @ToggleDoor.performed += instance.OnToggleDoor;
+            @ToggleDoor.canceled += instance.OnToggleDoor;
+            @CycleMudCost.started += instance.OnCycleMudCost;
+            @CycleMudCost.performed += instance.OnCycleMudCost;
+            @CycleMudCost.canceled += instance.OnCycleMudCost;
+            @ToggleLink.started += instance.OnToggleLink;
+            @ToggleLink.performed += instance.OnToggleLink;
+            @ToggleLink.canceled += instance.OnToggleLink;
+            @MakeNoise.started += instance.OnMakeNoise;
+            @MakeNoise.performed += instance.OnMakeNoise;
+            @MakeNoise.canceled += instance.OnMakeNoise;
         }
 
         /// <summary>
@@ -1496,6 +1532,18 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @Sprint.started -= instance.OnSprint;
             @Sprint.performed -= instance.OnSprint;
             @Sprint.canceled -= instance.OnSprint;
+            @ToggleDoor.started -= instance.OnToggleDoor;
+            @ToggleDoor.performed -= instance.OnToggleDoor;
+            @ToggleDoor.canceled -= instance.OnToggleDoor;
+            @CycleMudCost.started -= instance.OnCycleMudCost;
+            @CycleMudCost.performed -= instance.OnCycleMudCost;
+            @CycleMudCost.canceled -= instance.OnCycleMudCost;
+            @ToggleLink.started -= instance.OnToggleLink;
+            @ToggleLink.performed -= instance.OnToggleLink;
+            @ToggleLink.canceled -= instance.OnToggleLink;
+            @MakeNoise.started -= instance.OnMakeNoise;
+            @MakeNoise.performed -= instance.OnMakeNoise;
+            @MakeNoise.canceled -= instance.OnMakeNoise;
         }
 
         /// <summary>
@@ -1859,6 +1907,34 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnSprint(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "ToggleDoor" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnToggleDoor(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "CycleMudCost" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnCycleMudCost(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "ToggleLink" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnToggleLink(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "MakeNoise" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnMakeNoise(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.
